@@ -1,0 +1,123 @@
+// Design tokens di Deep Work.
+// Tutti i colori, gli spazi e la tipografia passano da qui: non usare valori a mano nei componenti.
+// Il tema è scelto da `data-theme="light|dark"` sull'elemento <html>;
+// se assente, segue `prefers-color-scheme`.
+
+// Colori semantici. Ogni coppia di testo/sfondo rispetta WCAG AA (≥ 4.5:1).
+$light: (
+  'bg': #fafafa,
+  'surface': #ffffff,
+  'text': #1b1f24,
+  'text-muted': #56606c,
+  'border': #d8dce3,
+  'primary': #3550c4,
+  'on-primary': #ffffff,
+  'focus': #1a4bd6,
+  'success': #1e7a46,
+  'danger': #b42318,
+  'warning': #8a5a00,
+);
+
+$dark: (
+  'bg': #121316,
+  'surface': #1c1e23,
+  'text': #e8eaed,
+  'text-muted': #a3acb9,
+  'border': #3a3f49,
+  'primary': #9db8ff,
+  'on-primary': #0b1222,
+  'focus': #9db8ff,
+  'success': #6fd39a,
+  'danger': #ff8a80,
+  'warning': #f0c060,
+);
+
+// Scala spaziature (rem), base 4px.
+$space: (
+  '1': 0.25rem,
+  '2': 0.5rem,
+  '3': 0.75rem,
+  '4': 1rem,
+  '5': 1.5rem,
+  '6': 2rem,
+  '7': 3rem,
+  '8': 4rem,
+);
+
+// Tipografia
+$font-family:
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  'Helvetica Neue',
+  Arial,
+  sans-serif;
+$font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+// Tema: emette le custom properties per una mappa di colori.
+@mixin color-vars($map) {
+  @each $name, $value in $map {
+    --color-#{$name}: #{$value};
+  }
+}
+
+@mixin theme-light {
+  color-scheme: light;
+  @include color-vars($light);
+}
+
+@mixin theme-dark {
+  color-scheme: dark;
+  @include color-vars($dark);
+}
+
+:root {
+  // Default: chiaro. Il blocco scuro segue la preferenza di sistema,
+  // a meno che l'utente non forzi il tema con data-theme.
+  @include theme-light;
+
+  @each $name, $value in $space {
+    --space-#{$name}: #{$value};
+  }
+
+  --font-family: #{$font-family};
+  --font-family-mono: #{$font-family-mono};
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+  --font-size-timer: clamp(4rem, 18vw, 10rem); // timer grande, responsive
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-base: 1.5;
+  --line-height-tight: 1.15;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  --motion-duration: 200ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include theme-dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include theme-dark;
+}
+
+// Rispetta la preferenza di riduzione del movimento.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}
