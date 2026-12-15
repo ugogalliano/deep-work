@@ -1,0 +1,17 @@
+<form (submit)="submit($event)">
+  <label for="thought-input">Parcheggia un pensiero</label>
+  <div class="row">
+    <input
+      #field
+      id="thought-input"
+      type="text"
+      autocomplete="off"
+      [maxLength]="maxLength"
+      [value]="text()"
+      (input)="text.set(field.value)"
+      placeholder="Es. rispondere a Marta"
+    />
+    <button type="submit" [disabled]="text().trim() === ''">Parcheggia</button>
+  </div>
+  <p class="hint" role="status">{{ feedback() }}</p>
+</form>

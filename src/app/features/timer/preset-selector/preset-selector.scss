@@ -1,0 +1,83 @@
+@use 'styles/mixins' as m;
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.option span {
+  @include m.chip;
+}
+
+.option input:checked + span {
+  @include m.chip-active;
+}
+
+.option input:focus-visible + span {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+fieldset:disabled .option,
+fieldset:disabled .option input {
+  cursor: not-allowed;
+}
+
+fieldset:disabled .option span {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.custom {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  align-items: end;
+  font-size: var(--font-size-sm);
+}
+
+.custom label {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.custom input {
+  @include m.input;
+}
+
+.custom button {
+  @include m.button-primary;
+}

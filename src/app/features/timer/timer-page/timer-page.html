@@ -1,0 +1,104 @@
+<main>
+  <header class="top">
+    <h1>DeepWork</h1>
+    <button
+      type="button"
+      class="ghost"
+      [attr.aria-pressed]="zen()"
+      (click)="toggleZen()"
+      aria-keyshortcuts="Alt+Z"
+    >
+      Modalità zen
+    </button>
+  </header>
+
+  <div class="chrome">
+    <app-preset-selector
+      [preset]="engine.preset()"
+      [disabled]="engine.status() !== 'idle'"
+      (presetChange)="onPresetChange($event)"
+    />
+  </div>
+
+  <section class="clock" aria-label="Timer">
+    <p class="phase" [class.is-break]="isBreak()">
+      {{ label() }}
+      @if (engine.status() === 'paused') {
+        · in pausa
+      }
+    </p>
+
+    <app-progress-ring [progress]="engine.progress()" [class.is-break]="isBreak()">
+      <p class="time" role="timer" aria-live="off">{{ clock() }}</p>
+      @if (engine.completedCycles() > 0) {
+        <p class="cycles">Cicli completati: {{ engine.completedCycles() }}</p>
+      }
+    </app-progress-ring>
+
+    <p class="sr-only" role="status" aria-live="polite">{{ announcement() }}</p>
+  </section>
+
+  @if (awaitingWork()) {
+    <div class="intention">
+      <label for="intention-input">Cosa voglio ottenere in questa sessione?</label>
+      <input
+        id="intention-input"
+        type="text"
+        autocomplete="off"
+        maxlength="200"
+        placeholder="Es. bozza del capitolo 2"
+        [value]="journal.intention()"
+        (input)="onIntention($event)"
+        (keydown.enter)="start()"
+      />
+    </div>
+  } @else if (journal.active() && journal.intention()) {
+    <p class="goal"><span class="muted">Obiettivo:</span> {{ journal.intention() }}</p>
+  }
+
+  @if (awaitingReview()) {
+    <app-session-review
+      [intention]="journal.intention()"
+      [distractions]="journal.distractions()"
+      [thoughts]="journal.thoughts()"
+      (remove)="journal.removeThought($event)"
+      (copyAll)="copyThoughts()"
+      [status]="copyMessage()"
+      (done)="finishReview($event)"
+    />
+  } @else {
+    <div class="controls">
+      <button #primary type="button" class="primary" (click)="toggle()">
+        {{ primaryLabel() }}
+      </button>
+      @if (engine.status() !== 'idle') {
+        <button type="button" (click)="stop()">
+          {{ engine.status() === 'finished' ? 'Termina' : 'Stop' }}
+        </button>
+      }
+    </div>
+
+    @if (canLogDistraction()) {
+      <div class="distraction">
+        <button type="button" (click)="journal.registerDistraction()" aria-keyshortcuts="Alt+D">
+          Mi sono distratto
+        </button>
+        <span class="muted" aria-live="polite"
+          >Distrazioni notate: {{ journal.distractions() }}</span
+        >
+      </div>
+    }
+
+    @if (inProgress()) {
+      <app-thought-parking [parker]="parkThought" />
+      @if (journal.thoughtCount() > 0) {
+        <p class="muted">Pensieri parcheggiati: {{ journal.thoughtCount() }}</p>
+      }
+    }
+  }
+
+  <p class="hint chrome">
+    Scorciatoie: <kbd>Spazio</kbd> avvia/pausa · <kbd>Alt</kbd>+<kbd>P</kbd> parcheggia un pensiero
+    · <kbd>Alt</kbd>+<kbd>D</kbd> distrazione · <kbd>Alt</kbd>+<kbd>Z</kbd> zen
+  </p>
+</main>

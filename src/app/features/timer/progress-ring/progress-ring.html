@@ -1,0 +1,12 @@
+<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <circle class="track" cx="100" cy="100" [attr.r]="radius" />
+  <circle
+    class="bar"
+    cx="100"
+    cy="100"
+    [attr.r]="radius"
+    [attr.stroke-dasharray]="circumference"
+    [attr.stroke-dashoffset]="offset()"
+  />
+</svg>
+<div class="content"><ng-content /></div>

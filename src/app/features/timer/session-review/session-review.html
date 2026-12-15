@@ -1,0 +1,54 @@
+<section aria-labelledby="review-title">
+  <h2 id="review-title" #title tabindex="-1">Sessione completata</h2>
+
+  @if (intention()) {
+    <p class="intention">Obiettivo: {{ intention() }}</p>
+  }
+  <p class="muted">Distrazioni notate: {{ distractions() }}</p>
+
+  <fieldset>
+    <legend>Com'è andata?</legend>
+    <div class="ratings">
+      @for (r of ratings; track r) {
+        <label>
+          <input
+            type="radio"
+            name="rating"
+            [value]="r"
+            [checked]="rating() === r"
+            (change)="rating.set(r)"
+          />
+          <span>{{ r }} · {{ labels[r] }}</span>
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <h3>Pensieri parcheggiati ({{ thoughts().length }})</h3>
+  @if (thoughts().length === 0) {
+    <p class="muted">Nessun pensiero parcheggiato.</p>
+  } @else {
+    <ul>
+      @for (t of thoughts(); track t.id) {
+        <li>
+          <span>{{ t.text }}</span>
+          <button
+            type="button"
+            (click)="remove.emit(t.id)"
+            [attr.aria-label]="'Elimina: ' + t.text"
+          >
+            Elimina
+          </button>
+        </li>
+      }
+    </ul>
+    <p class="muted">Chiudendo la revisione i pensieri rimasti vengono eliminati.</p>
+    <button type="button" (click)="copyAll.emit()">Copia tutti</button>
+    <p class="muted" role="status">{{ status() }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="primary" (click)="finish()">Chiudi la sessione</button>
+    <button type="button" (click)="skip()">Salta la valutazione</button>
+  </div>
+</section>

@@ -1,0 +1,166 @@
+@use 'styles/mixins' as m;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 32rem;
+  width: 100%;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+  animation: page-in calc(var(--motion-duration) * 2) var(--motion-easing) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+p {
+  margin: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.clock {
+  display: grid;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.phase {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
+
+  &.is-break {
+    color: var(--color-success);
+  }
+}
+
+app-progress-ring.is-break {
+  --ring-color: var(--color-success);
+}
+
+.time {
+  font-size: var(--font-size-timer);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-family-mono);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.cycles {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.intention {
+  display: grid;
+  gap: var(--space-2);
+
+  label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+  }
+}
+
+.goal {
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-sm);
+}
+
+input[type='text'] {
+  @include m.input;
+  padding: var(--space-3);
+}
+
+.controls,
+.distraction {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+button {
+  @include m.button;
+
+  &.primary {
+    @include m.button-primary;
+    padding: var(--space-3) var(--space-5);
+    min-height: 2.75rem;
+    min-width: 8rem;
+  }
+
+  &.ghost {
+    @include m.button-ghost;
+  }
+}
+
+.hint {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  opacity: 0.6;
+}
+
+kbd {
+  font-family: var(--font-family-mono);
+  font-size: 0.8em;
+  padding: 1px 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface-hover);
+}
+
+:host(.zen) {
+  .chrome {
+    display: none;
+  }
+
+  .top h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  main {
+    min-height: 100dvh;
+    align-content: center;
+  }
+}

@@ -1,0 +1,38 @@
+@use 'styles/mixins' as m;
+
+form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+input {
+  @include m.input;
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  @include m.button;
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.hint {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

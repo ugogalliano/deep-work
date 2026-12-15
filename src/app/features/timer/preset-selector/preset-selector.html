@@ -1,0 +1,77 @@
+<fieldset [disabled]="disabled()">
+  <legend>Preset</legend>
+  <div class="options">
+    @for (p of presets; track p.id) {
+      <label class="option">
+        <input
+          type="radio"
+          name="preset"
+          [value]="p.id"
+          [checked]="selectedId() === p.id"
+          (change)="choose(p)"
+        />
+        <span>{{ p.name }}</span>
+      </label>
+    }
+    <label class="option">
+      <input
+        type="radio"
+        name="preset"
+        value="custom"
+        [checked]="customOpen() || selectedId() === 'custom'"
+        (change)="openCustom()"
+      />
+      <span>Personalizzato</span>
+    </label>
+  </div>
+
+  @if (customOpen() || selectedId() === 'custom') {
+    <div class="custom">
+      <label
+        >Focus (min)
+        <input
+          type="number"
+          inputmode="numeric"
+          [min]="limits.workMinutes.min"
+          [max]="limits.workMinutes.max"
+          [value]="work()"
+          (input)="work.set(num($event))"
+        />
+      </label>
+      <label
+        >Pausa breve
+        <input
+          type="number"
+          inputmode="numeric"
+          [min]="limits.shortBreakMinutes.min"
+          [max]="limits.shortBreakMinutes.max"
+          [value]="short()"
+          (input)="short.set(num($event))"
+        />
+      </label>
+      <label
+        >Pausa lunga
+        <input
+          type="number"
+          inputmode="numeric"
+          [min]="limits.longBreakMinutes.min"
+          [max]="limits.longBreakMinutes.max"
+          [value]="long()"
+          (input)="long.set(num($event))"
+        />
+      </label>
+      <label
+        >Cicli prima della lunga
+        <input
+          type="number"
+          inputmode="numeric"
+          [min]="limits.cyclesBeforeLongBreak.min"
+          [max]="limits.cyclesBeforeLongBreak.max"
+          [value]="cycles()"
+          (input)="cycles.set(num($event))"
+        />
+      </label>
+      <button type="button" (click)="applyCustom()">Applica</button>
+    </div>
+  }
+</fieldset>
