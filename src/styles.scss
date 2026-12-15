@@ -1,18 +1,19 @@
 @use 'styles/tokens';
 
-// Reset minimo
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html,
-body {
+html {
   height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  height: 100%;
   margin: 0;
   font-family: var(--font-family);
   font-size: var(--font-size-base);
@@ -20,15 +21,19 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-// Focus sempre visibile da tastiera (WCAG 2.4.7)
+::selection {
+  background: var(--color-primary-subtle);
+  color: var(--color-text);
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-// Testo solo per screen reader
 .sr-only {
   position: absolute;
   width: 1px;
