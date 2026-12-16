@@ -1,0 +1,37 @@
+@use 'styles/mixins' as m;
+
+section {
+  @include m.card;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+  animation: slide-up calc(var(--motion-duration) * 2) var(--motion-easing) both;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.primary {
+  @include m.button-primary;
+}
+
+.ghost {
+  @include m.button-ghost;
+}

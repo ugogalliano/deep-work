@@ -1,0 +1,94 @@
+<details>
+  <summary>Suoni e avvisi</summary>
+
+  <div class="body">
+    <div class="group">
+      <label class="chip">
+        <input
+          type="checkbox"
+          name="chime"
+          [checked]="preferences().chimeEnabled"
+          (change)="settings.update({ chimeEnabled: checked($event) })"
+        />
+        <span>Suono di fine fase</span>
+      </label>
+      <button
+        type="button"
+        [disabled]="!preferences().chimeEnabled"
+        (click)="alerts.previewChime()"
+      >
+        Prova
+      </button>
+    </div>
+    <label class="volume">
+      Volume del suono
+      <input
+        type="range"
+        name="chime-volume"
+        min="0"
+        max="100"
+        step="5"
+        [value]="percent(preferences().chimeVolume)"
+        [disabled]="!preferences().chimeEnabled"
+        (input)="settings.update({ chimeVolume: level($event) })"
+      />
+    </label>
+
+    <fieldset>
+      <legend>Sottofondo durante il focus</legend>
+      <div class="group">
+        @for (option of ambientOptions; track option.value) {
+          <label class="chip">
+            <input
+              type="radio"
+              name="ambient"
+              [value]="option.value"
+              [checked]="preferences().ambient === option.value"
+              (change)="settings.update({ ambient: option.value })"
+            />
+            <span>{{ option.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+    <label class="volume">
+      Volume del sottofondo
+      <input
+        type="range"
+        name="ambient-volume"
+        min="0"
+        max="100"
+        step="5"
+        [value]="percent(preferences().ambientVolume)"
+        [disabled]="preferences().ambient === 'off'"
+        (input)="settings.update({ ambientVolume: level($event) })"
+      />
+    </label>
+
+    <div class="group">
+      @if (alerts.permission() !== 'unsupported') {
+        <label class="chip">
+          <input
+            type="checkbox"
+            name="notifications"
+            [checked]="notificationsOn()"
+            (change)="toggleNotifications($event)"
+          />
+          <span>Notifiche</span>
+        </label>
+      }
+      <label class="chip">
+        <input
+          type="checkbox"
+          name="keep-screen-on"
+          [checked]="preferences().keepScreenOn"
+          (change)="settings.update({ keepScreenOn: checked($event) })"
+        />
+        <span>Schermo sempre acceso</span>
+      </label>
+    </div>
+    @if (alerts.permission() === 'denied') {
+      <p>Le notifiche sono bloccate: puoi riattivarle dalle impostazioni del browser.</p>
+    }
+  </div>
+</details>

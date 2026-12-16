@@ -16,6 +16,14 @@ import {
   TimerStatus,
 } from './timer.model';
 
+/** Una fase arrivata a scadenza mentre l'app era aperta. */
+export interface PhaseCompletion {
+  /** La fase appena terminata. */
+  readonly phase: TimerPhase;
+  /** Timestamp della scadenza. */
+  readonly endedAt: number;
+}
+
 /**
  * Motore del timer di Deep Work.
  *
@@ -37,11 +45,16 @@ export class TimerEngine {
   private readonly pausedRemainingState = signal<number | null>(null);
   private readonly completedCyclesState = signal(0);
   private readonly nowState = signal(this.clock.now());
+  private readonly completionState = signal<PhaseCompletion | null>(null);
+  private restoring = false;
 
   readonly preset = this.presetState.asReadonly();
   readonly status = this.statusState.asReadonly();
   readonly phase = this.phaseState.asReadonly();
   readonly completedCycles = this.completedCyclesState.asReadonly();
+  readonly endsAt = this.endsAtState.asReadonly();
+  /** Ultima fase completata. Resta `null` se la scadenza è avvenuta ad app chiusa. */
+  readonly completion = this.completionState.asReadonly();
 
   readonly currentDurationMs = computed(() =>
     phaseDurationMs(this.presetState(), this.phaseState()),
@@ -161,6 +174,9 @@ export class TimerEngine {
 
     const endsAt = this.endsAtState();
     if (this.isActive() && endsAt !== null && now >= endsAt) {
+      if (!this.restoring) {
+        this.completionState.set({ phase: this.phaseState(), endedAt: endsAt });
+      }
       this.completePhase();
       return true;
     }
@@ -192,7 +208,9 @@ export class TimerEngine {
     this.completedCyclesState.set(snapshot.completedCycles);
 
     // Se la fase è scaduta mentre l'app era chiusa, la segna come terminata.
+    this.restoring = true;
     if (this.refresh()) this.persist();
+    this.restoring = false;
   }
 
   private persist(): void {

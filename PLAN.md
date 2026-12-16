@@ -47,41 +47,41 @@ Ogni fase è consegnabile da sola. Spunta le caselle man mano.
 - [x] 0.2 Configurare lint, formattazione (Prettier) e `.editorconfig`
 - [x] 0.3 Creare la struttura cartelle `core/features/shared`
 - [x] 0.4 Aggiungere `.gitignore`, README minimale e primo commit
-- [ ] 0.5 Impostare il design system base: variabili CSS (colori, spaziature, tipografia), tema chiaro/scuro
+- [x] 0.5 Impostare il design system base: variabili CSS (colori, spaziature, tipografia), tema chiaro/scuro
 
 ### Fase 1 — Motore del timer (cuore dell'app)
 
-- [ ] 1.1 `TimerEngine` (servizio con Signals): stati `idle | running | paused | break | finished`
-- [ ] 1.2 Calcolo basato su timestamp, con test unitari (pausa, ripresa, tab in background, ricarica)
-- [ ] 1.3 Modello dei preset: 25/5, 50/10, 90/20 e personalizzato
-- [ ] 1.4 Ciclo lavoro → pausa breve → (ogni N cicli) pausa lunga
-- [ ] 1.5 Persistenza dello stato attivo, così una ricarica non perde la sessione
+- [x] 1.1 `TimerEngine` (servizio con Signals): stati `idle | running | paused | break | finished`
+- [x] 1.2 Calcolo basato su timestamp, con test unitari (pausa, ripresa, tab in background, ricarica)
+- [x] 1.3 Modello dei preset: 25/5, 50/10, 90/20 e personalizzato
+- [x] 1.4 Ciclo lavoro → pausa breve → (ogni N cicli) pausa lunga
+- [x] 1.5 Persistenza dello stato attivo, così una ricarica non perde la sessione
 
 ### Fase 2 — UI del timer (MVP visibile)
 
-- [ ] 2.1 Schermata principale: timer grande, start/pausa/stop
-- [ ] 2.2 Selettore preset
-- [ ] 2.3 Anello/barra di progresso
-- [ ] 2.4 Titolo della scheda aggiornato (`12:34 · Focus`) per vedere il tempo da altri tab
-- [ ] 2.5 Modalità schermo intero / zen
-- [ ] 2.6 Scorciatoie da tastiera (spazio = start/pausa)
-- [ ] 2.7 Accessibilità: ARIA live per il timer, contrasto, focus visibile, `prefers-reduced-motion`
+- [x] 2.1 Schermata principale: timer grande, start/pausa/stop
+- [x] 2.2 Selettore preset
+- [x] 2.3 Anello/barra di progresso
+- [x] 2.4 Titolo della scheda aggiornato (`12:34 · Focus`) per vedere il tempo da altri tab
+- [x] 2.5 Modalità schermo intero / zen
+- [x] 2.6 Scorciatoie da tastiera (spazio = start/pausa)
+- [x] 2.7 Accessibilità: ARIA live per il timer, contrasto, focus visibile, `prefers-reduced-motion`
 
 > **Traguardo MVP-0:** timer funzionante e usabile.
 
 ### Fase 3 — Intenzione e parcheggio pensieri
 
-- [ ] 3.1 Campo "Cosa voglio ottenere in questa sessione?" prima di iniziare
-- [ ] 3.2 "Parcheggio pensieri": input rapido durante la sessione (scorciatoia), senza uscire dal flusso
-- [ ] 3.3 Schermata di fine sessione: valutazione rapida (1–3) + revisione dei pensieri parcheggiati
-- [ ] 3.4 Registro interruzioni: pulsante "mi sono distratto" (conteggio)
+- [x] 3.1 Campo "Cosa voglio ottenere in questa sessione?" prima di iniziare
+- [x] 3.2 "Parcheggio pensieri": input rapido durante la sessione (scorciatoia), senza uscire dal flusso
+- [x] 3.3 Schermata di fine sessione: valutazione rapida (1–3) + revisione dei pensieri parcheggiati
+- [x] 3.4 Registro interruzioni: pulsante "mi sono distratto" (conteggio)
 
 ### Fase 4 — Notifiche e audio
 
-- [ ] 4.1 Suono di fine sessione (configurabile, volume)
-- [ ] 4.2 Notifiche web (con richiesta permesso gentile, solo al primo avvio sessione)
-- [ ] 4.3 Suoni ambientali (rumore bianco/marrone, pioggia) generati o file leggeri in loop
-- [ ] 4.4 Wake Lock API per evitare lo spegnimento schermo durante la sessione
+- [x] 4.1 Suono di fine sessione (configurabile, volume)
+- [x] 4.2 Notifiche web (con richiesta permesso gentile, solo al primo avvio sessione)
+- [x] 4.3 Suoni ambientali (rumore bianco/marrone, pioggia) generati o file leggeri in loop
+- [x] 4.4 Wake Lock API per evitare lo spegnimento schermo durante la sessione
 - [ ] 4.5 Verificare il comportamento audio con tab in background
 
 ### Fase 5 — Persistenza e statistiche

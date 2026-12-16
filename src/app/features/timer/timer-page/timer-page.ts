@@ -17,6 +17,8 @@ import { SessionJournal } from '../../../core/session/session-journal';
 import { formatClock, phaseLabel, spokenRemaining, tabTitle } from '../../../core/timer/format';
 import { TimerEngine } from '../../../core/timer/timer-engine';
 import { TimerPreset } from '../../../core/timer/timer.model';
+import { AlertsPanel } from '../alerts-panel/alerts-panel';
+import { NotificationPrompt } from '../notification-prompt/notification-prompt';
 import { PresetSelector } from '../preset-selector/preset-selector';
 import { ProgressRing } from '../progress-ring/progress-ring';
 import { ReviewResult, SessionReview } from '../session-review/session-review';
@@ -31,7 +33,14 @@ const SPACE_OWNERS = 'input, textarea, select, button, a, summary, [contentedita
 @Component({
   selector: 'app-timer-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PresetSelector, ProgressRing, SessionReview, ThoughtParking],
+  imports: [
+    AlertsPanel,
+    NotificationPrompt,
+    PresetSelector,
+    ProgressRing,
+    SessionReview,
+    ThoughtParking,
+  ],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: { '[class.zen]': 'zen()' },

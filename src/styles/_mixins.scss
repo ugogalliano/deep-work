@@ -144,6 +144,9 @@
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   font-size: var(--font-size-sm);
+  line-height: 1.25;
+  min-height: 2.25rem;
+  color: var(--color-text);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -157,6 +160,10 @@
     background: var(--color-surface-hover);
     border-color: var(--color-control-border);
   }
+
+  &:active {
+    background: var(--color-surface-active);
+  }
 }
 
 @mixin chip-active {
@@ -168,5 +175,33 @@
   &:hover {
     background: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
+  }
+}
+
+// Chip selezionabile costruito su un radio/checkbox nativo:
+// <label class="x"><input type="radio" /><span>Testo</span></label>
+@mixin chip-control {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  span {
+    @include chip;
+  }
+
+  input:checked + span {
+    @include chip-active;
+  }
+
+  input:focus-visible + span {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
   }
 }

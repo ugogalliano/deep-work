@@ -1,0 +1,18 @@
+<!-- La regione live resta sempre nel DOM, così l’invito viene annunciato. -->
+<p class="sr-only" role="status">
+  {{ alerts.showNotificationPrompt() ? 'Puoi attivare un avviso di fine fase.' : '' }}
+</p>
+
+@if (alerts.showNotificationPrompt()) {
+  <section aria-labelledby="notification-prompt-text">
+    <p id="notification-prompt-text">Vuoi un avviso quando la fase finisce?</p>
+    <div class="actions">
+      <button type="button" class="primary" (click)="alerts.enableNotifications()">
+        Attiva notifiche
+      </button>
+      <button type="button" class="ghost" (click)="alerts.dismissNotificationPrompt()">
+        No, grazie
+      </button>
+    </div>
+  </section>
+}
