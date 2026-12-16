@@ -8,7 +8,7 @@ Il piano di sviluppo è in [PLAN.md](PLAN.md).
 
 ## Sviluppo
 
-Requisiti: Node.js `^20.19 || ^22.12 || >=24`.
+Requisiti: Node.js `^22.22.3 || ^24.15.0 || >=26` (versione consigliata in `.nvmrc`).
 
 ```bash
 npm install
