@@ -1,18 +1,25 @@
-# Istruzioni per gli agenti
+## Documenti di riferimento
 
-## Uso degli agenti del progetto
+- Agenti: [docs/AGENTS.md](docs/AGENTS.md).
+- Design system: [docs/design-system.md](docs/design-system.md).
 
-Ogni volta che inizi un'attività, controlla se conviene usare uno degli agenti messi a disposizione dal progetto in `.claude/agents/`. Non usarli per abitudine: scegli quello il cui compito corrisponde al lavoro da fare, e spiega in breve la scelta.
+## Progetto
 
-| Agente                     | Quando usarlo                                                                                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `qa-tester`                | Dopo nuova logica o flussi utente, per riprodurre un bug con un test che fallisce, per i test di regressione e per validare aggiornamenti di versione. |
-| `code-reviewer`            | Dopo modifiche significative, prima del commit o della PR.                                                                                             |
-| `a11y-pwa-auditor`         | Dopo modifiche alla UI, a service worker o manifest, e prima di ogni rilascio.                                                                         |
-| `privacy-security-auditor` | Prima di ogni rilascio, dopo aggiunte o aggiornamenti di dipendenze, e quando cambiano storage, import/export, service worker o chiamate di rete.      |
-| `dependency-upgrader`      | Per aggiornamenti controllati di dipendenze e Angular, patch di sicurezza e vulnerabilità segnalate da `npm audit`.                                    |
-| `ui-ux-designer`           | Prima di creare nuovi componenti UI, quando cambi stili o temi, e per verificare la coerenza visiva con il design system.                              |
+Deep Work è un'app Angular per la concentrazione basata su sessioni a tempo (Pomodoro e varianti).
+Principi: minimalista, privata (zero account, zero backend, zero tracking), offline-first, installabile (PWA).
 
-Gli agenti vanno avviati solo quando il loro compito si applica davvero.
+Node.js: vedi `engines` in `package.json` e `.nvmrc`.
 
-**Ogni modifica grafica o nuovo componente UI deve fare riferimento al `ui-ux-designer` e rispettare le sue regole.**
+## Comandi
+
+```bash
+npm start            # sviluppo su http://localhost:4200
+npm test             # test unitari
+npm run lint         # ESLint
+npm run format:check # Prettier (controllo)
+npm run build        # build di produzione in dist/
+```
+
+## Commit
+
+- Ogni volta che fai un commit devi far partire la skill `/commit`.
