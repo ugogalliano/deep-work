@@ -15,6 +15,7 @@ Esamini le modifiche recenti (`git diff`, `git status`) e riporti i problemi. Us
 
 1. **Correttezza**: bug logici, casi limite, race condition. Presta particolare attenzione al timer (basato su timestamp, deve sopravvivere a pausa, tab in background e ricarica).
 2. **Convenzioni Angular**: componenti standalone (niente NgModule), Signals per lo stato (niente NgRx), `ChangeDetectionStrategy.OnPush`, `inject()`, control flow `@if/@for`, nessuna subscription senza pulizia.
+   - **Un file per ogni aspetto del componente**: template in `.html` (`templateUrl`), stili in `.scss` (`styleUrl`), logica in `.ts`. Segnala come **Importante** ogni `template:` o `styles:` inline, anche se breve. Se un componente ha più file (ts, html, scss, spec, eventuali sotto-componenti o modelli), deve stare in una **cartella dedicata** con il nome del componente (es. `features/timer/progress-ring/progress-ring.ts|html|scss|spec.ts`), non sparso nella cartella della feature.
 3. **Struttura**: rispetto di `core/` · `features/` · `shared/`, nessuna dipendenza circolare.
 4. **Semplicità**: niente astrazioni premature, niente codice morto, niente dipendenze non necessarie.
 5. **Test**: la logica (timer, storage, statistiche) deve avere test.

@@ -6,6 +6,7 @@
 
 const { execSync, spawnSync } = require('node:child_process');
 const path = require('node:path');
+const fs = require('node:fs');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const EXTENSIONS = /\.(ts|html|scss|json|js)$/;
@@ -26,7 +27,9 @@ function changedFiles() {
     .split('\n')
     .filter(Boolean)
     .map((line) => line.slice(3).trim().replace(/^"|"$/g, ''))
-    .filter((file) => EXTENSIONS.test(file) && !EXCLUDED.some((re) => re.test(file)));
+    .filter((file) => EXTENSIONS.test(file) && !EXCLUDED.some((re) => re.test(file)))
+    // Salta i file eliminati: Prettier fallirebbe su percorsi inesistenti.
+    .filter((file) => fs.existsSync(path.join(ROOT, file)));
 }
 
 function run(cmd, args) {
