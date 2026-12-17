@@ -6,7 +6,10 @@ export interface AudioOutput {
   readonly ready: Signal<boolean>;
   /** Da chiamare dentro un gesto dell'utente (regole di autoplay). */
   unlock(): void;
-  /** Programma il suono di fine fase sull'orologio audio, che non viene rallentato in background. */
+  /**
+   * Programma il suono di fine fase sull'orologio audio. In background quell'orologio può restare
+   * indietro rispetto a quello di sistema: per questo `completeChime()` suona comunque alla scadenza.
+   */
   scheduleChime(delayMs: number): void;
   /** Annulla un suono programmato e non ancora partito. */
   cancelChime(): void;
@@ -68,7 +71,8 @@ class WebAudioOutput implements AudioOutput {
   completeChime(): void {
     const context = this.context;
     if (!context || context.state !== 'running') return;
-    // Dopo una sospensione del computer l'orologio audio resta indietro: in quel caso si suona ora.
+    // Dopo una sospensione del computer, o un lungo periodo in background, l'orologio audio resta
+    // indietro: in quel caso il suono programmato non arriverebbe in tempo, quindi si suona ora.
     if (this.chime && context.currentTime >= this.chime.at - DRIFT_S) return;
     this.cancelChime();
     this.chime = this.play(context.currentTime);

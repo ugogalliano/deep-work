@@ -82,7 +82,10 @@ Ogni fase è consegnabile da sola. Spunta le caselle man mano.
 - [x] 4.2 Notifiche web (con richiesta permesso gentile, solo al primo avvio sessione)
 - [x] 4.3 Suoni ambientali (rumore bianco/marrone, pioggia) generati o file leggeri in loop
 - [x] 4.4 Wake Lock API per evitare lo spegnimento schermo durante la sessione
-- [ ] 4.5 Verificare il comportamento audio con tab in background
+- [x] 4.5 Verificare il comportamento audio con tab in background
+  - Verificato su Chrome (headless, CDP) con tab in background: il timer completa entro ~0,2 s dalla scadenza, anche dopo 6,5 min.
+  - L'orologio audio resta allineato per ~1 min, poi può restare indietro fino a ~14 s in 7 min: il suono programmato in anticipo non è affidabile da solo, e `completeChime()` lo recupera alla scadenza.
+  - Da verificare a mano su dispositivo reale (Safari/iOS, Firefox, audio di sistema): non coperto dal test automatico.
 
 ### Fase 5 — Persistenza e statistiche
 
